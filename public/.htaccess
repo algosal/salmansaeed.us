@@ -1,17 +1,16 @@
 RewriteEngine On
-RewriteBase /tillOS/tillOS
+RewriteBase /
 
-# Skip rewrite for existing files and directories
+# Let /static-data/ through untouched
 
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^ - [L]
+RewriteRule ^static-data/ - [L]
 
-# Skip rewrite for the /static-data/ folder
+# Don't rewrite index.html itself
 
-RewriteCond %{REQUEST_URI} ^/static-data/
-RewriteRule ^ - [L]
+RewriteRule ^index\.html$ - [L]
 
-# Redirect everything else to index.html
+# Serve real files/folders; send everything else to the SPA
 
-RewriteRule ^ index.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
