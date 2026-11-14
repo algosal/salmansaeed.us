@@ -12,6 +12,7 @@ const links = [
   { to: "/intelligence", label: "Intelligence" },
   { to: "/consciousness", label: "Consciousness" },
   { to: "/GraphNavPanel", label: "Graphs" },
+  { to: "/LivingMachine", label: "Living Machine" },
 ];
 
 function Navbar() {

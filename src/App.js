@@ -37,6 +37,7 @@ import { MetaIQDemo } from "./components/MetaIQDemo";
 import ShortMentalTraining from "./components/ShortMentalTraining/ShortMentalTraining";
 import AttractionParadox from "./components/AttractionParadox";
 import AttractionParadoxStoryboard from "./components/AttractionParadoxStoryboard/AttractionParadoxStoryboard";
+import LivingMachine from "./components/LivingMachine/LivingMachine";
 
 function App() {
   return (
@@ -47,13 +48,11 @@ function App() {
         <Route path="/corporate" element={<Corporate />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/legacy" element={<Legacy />} />
-
         {/* Character & Chapters */}
         <Route path="/character" element={<Character />} />
         <Route path="/intelligence" element={<IntelligenceChapter />} />
         <Route path="/consciousness" element={<ConsciousnessChapter />} />
         <Route path="/reflections" element={<CharacterComparison />} />
-
         {/* Graphs & Visuals */}
         <Route path="/emotionalgraph" element={<EmotionGraph />} />
         <Route path="/GeniusEquationGraph" element={<GeniusEquationGraph />} />
@@ -62,14 +61,12 @@ function App() {
         <Route path="/MentalMomentum" element={<MentalMomentum />} />
         <Route path="/EmotionalInertia" element={<EmotionalInertia />} />
         <Route path="/MomentumEquation" element={<MomentumEquation />} />
-
         {/* Reflections & Meta */}
         <Route path="/SocialButterflies" element={<SocialButterflies />} />
         <Route
           path="/MetaphysicalReflections"
           element={<MetaphysicalReflections />}
         />
-
         {/* Analyzers & Classifiers */}
         <Route path="/DisregardedEntities" element={<DisregardedEntities />} />
         <Route path="/CriteriaList" element={<CriteriaList />} />
@@ -88,6 +85,7 @@ function App() {
           path="/AttractionParadoxStoryboard"
           element={<AttractionParadoxStoryboard />}
         />
+        <Route path="/LivingMachine" element={<LivingMachine />} />{" "}
       </Routes>
     </BrowserRouter>
   );
