@@ -240,7 +240,7 @@
 
 .lm-research-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 25px;
   margin-top: 65px;
 }
@@ -880,7 +880,7 @@
 }
 .lm-organization-branches {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   margin: 20px 0 70px;
 }
@@ -924,6 +924,10 @@
   font-weight: 500;
   line-height: 1.5;
   margin: 13px 0 7px;
+}
+.lm-platform-grid article:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+  min-height: auto;
 }
 .lm-stages {
   margin-top: 75px;
@@ -1005,6 +1009,13 @@
   .lm-organization-branches,
   .lm-platform-grid,
   .lm-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .lm-research-grid,
+  .lm-organization-branches {
     grid-template-columns: 1fr;
   }
 }

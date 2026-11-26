@@ -7,6 +7,7 @@ import portraitImage from "../../assets/salman.jpg";
 const researchAreas = [
   {
     number: "01",
+    symbol: "◉",
     title: "Biological Exterior",
     subtitle: "Living tissue on engineered structures",
     description:
@@ -15,11 +16,21 @@ const researchAreas = [
   },
   {
     number: "02",
+    symbol: "◎",
     title: "Bio-Hybrid Organisms",
     subtitle: "Biological systems integrated with machines",
     description:
       "Explore the integration of engineered muscle, biological sensory systems, neural interfaces, mechanical actuators, and computational control into functional hybrid platforms.",
     tags: ["Synthetic Biology", "Robotics", "Neuroscience"],
+  },
+  {
+    number: "03",
+    symbol: "◈",
+    title: "Organ Manufacturing",
+    subtitle: "Replacement organs grown from a patient's own cells",
+    description:
+      "Investigate how a patient's own cells can be reprogrammed and grown into replacement organs in controlled incubators, staged from tissues and patches to simple organs and, in the long term, solid organs. An android companion keeps patients informed and supported. Organs only, bioreactors only. A long-term goal, not an existing capability.",
+    tags: ["Regenerative Medicine", "Bioreactors", "Transplant Science"],
   },
 ];
 
@@ -34,7 +45,7 @@ const researchDivisions = [
         id: "stem-cell",
         number: "01",
         name: "Stem Cell Biology & Genetics",
-        researchers: 150,
+        researchers: 120,
         purpose:
           "Understand, maintain, and direct the cellular systems used in engineered biological components.",
         branches: [
@@ -50,7 +61,7 @@ const researchDivisions = [
         id: "tissue-engineering",
         number: "02",
         name: "Tissue Engineering & Regenerative Medicine",
-        researchers: 150,
+        researchers: 120,
         purpose:
           "Develop living tissue constructs and methods for their attachment, maintenance, and regeneration.",
         branches: [
@@ -66,7 +77,7 @@ const researchDivisions = [
         id: "vascular",
         number: "03",
         name: "Vascular Biology & Microfluidics",
-        researchers: 100,
+        researchers: 90,
         purpose:
           "Investigate nutrient, oxygen, and fluid transport in living tissue systems.",
         branches: [
@@ -133,6 +144,30 @@ const researchDivisions = [
     ],
   },
   {
+    id: "organ-manufacturing",
+    title: "Organ Manufacturing & Transplant Science",
+    description:
+      "Growing replacement organs from a patient's own cells in controlled incubators, staged from tissues to solid organs.",
+    departments: [
+      {
+        id: "organ-manufacturing-dept",
+        number: "11",
+        name: "Organ Manufacturing & Transplant Science",
+        researchers: 100,
+        purpose:
+          "Develop methods to grow replacement organs from a patient's own cells, with the incubator systems and clinical pathways that support them. Organs only, no brain, bioreactors only.",
+        branches: [
+          "Patient-specific cell reprogramming and genome screening",
+          "Organ scaffolds, organoids, and whole-organ bioprinting",
+          "Whole-organ vascularization and perfusion",
+          "Organ bioreactors and maturation systems",
+          "Transplant science, rejection, and long-term follow-up",
+          "Staged development: tissues and patches, simple organs, solid organs",
+        ],
+      },
+    ],
+  },
+  {
     id: "engineering-intelligence",
     title: "Mechanical Engineering & Computational Intelligence",
     description:
@@ -142,7 +177,7 @@ const researchDivisions = [
         id: "mechanical",
         number: "05",
         name: "Mechanical & Biomedical Engineering",
-        researchers: 100,
+        researchers: 90,
         purpose:
           "Design the mechanical platforms, structures, joints, and actuators that support living components.",
         branches: [
@@ -157,7 +192,7 @@ const researchDivisions = [
         id: "robotics-ai",
         number: "06",
         name: "Robotics & Artificial Intelligence",
-        researchers: 150,
+        researchers: 130,
         purpose:
           "Develop robotic platforms and intelligent systems for monitoring, control, and adaptation.",
         branches: [
@@ -167,6 +202,7 @@ const researchDivisions = [
           "Sensor integration and data acquisition",
           "Machine learning and intelligent automation",
           "Human-machine and biological-machine interfaces",
+          "Companion robotics for patient support and communication",
         ],
       },
       {
@@ -227,6 +263,11 @@ const sharedPlatforms = [
       "Perfusion platforms, fluid handling, nutrient delivery, and circulation testing.",
   },
   {
+    title: "Organ Incubation Core",
+    description:
+      "Shared organ bioreactors, incubation facilities, monitoring, and patient-specific production workflows.",
+  },
+  {
     title: "Robotics & Mechanical Workshop",
     description:
       "Mechanical prototyping, actuators, robotic platforms, and precision fabrication.",
@@ -255,14 +296,14 @@ const staffingStages = [
     stage: "02",
     name: "Research Institute",
     size: "50–100 PhDs",
-    focus: "Develop working prototypes across both research architectures.",
+    focus: "Develop working prototypes across the research architectures.",
   },
   {
     stage: "03",
     name: "Advanced Research Campus",
     size: "250–500 PhDs",
     focus:
-      "Integrate multiple biological systems, artificial muscles, sensory feedback, and intelligent control.",
+      "Integrate multiple biological systems, artificial muscles, sensory feedback, and intelligent control, and extend into staged organ-manufacturing research.",
   },
   {
     stage: "04",
@@ -301,6 +342,15 @@ const roadmap = [
   },
   {
     phase: "PHASE IV",
+    period: "ORGANS",
+    title: "Grow Organs from a Patient's Own Cells",
+    description:
+      "Begin with tissues and patches, then simple organs, and only then solid organs such as the kidney, liver, and heart, using controlled incubators and an android companion that supports patients. Organs only, with no brain, grown in bioreactors only.",
+    milestone:
+      "Staged organ-manufacturing platform — a long-term goal, not a current capability",
+  },
+  {
+    phase: "PHASE V",
     period: "INSTITUTION",
     title: "Build a Global Research Organization",
     description:
@@ -319,6 +369,11 @@ function LivingMachine() {
           departmentTotal + department.researchers,
         0,
       ),
+    0,
+  );
+
+  const totalDepartments = researchDivisions.reduce(
+    (count, division) => count + division.departments.length,
     0,
   );
 
@@ -425,6 +480,12 @@ function LivingMachine() {
             are brought together.
           </p>
 
+          <p>
+            The purpose is human: to help people live better lives, with
+            humans and machines working together and AI as a helper under human
+            oversight.
+          </p>
+
           <div className="lm-statement">
             <span>THE CENTRAL RESEARCH QUESTION</span>
             Can living biological systems and engineered machines be integrated
@@ -438,13 +499,14 @@ function LivingMachine() {
         <div className="lm-section-heading">
           <span className="lm-eyebrow">02 / RESEARCH ARCHITECTURE</span>
           <h2>
-            Two paths.
+            Three paths.
             <br />
             <em>One mission.</em>
           </h2>
           <p>
-            Two complementary research programs addressing the biological and
-            engineering challenges of living machines.
+            Three complementary research programs addressing the biological and
+            engineering challenges of living machines, and the human need they
+            serve.
           </p>
         </div>
 
@@ -454,7 +516,7 @@ function LivingMachine() {
               <span className="lm-card-number">{area.number}</span>
 
               <div className="lm-card-symbol">
-                {area.number === "01" ? "◉" : "◎"}
+                {area.symbol}
               </div>
 
               <span className="lm-card-subtitle">{area.subtitle}</span>
@@ -530,11 +592,11 @@ function LivingMachine() {
 
         <div className="lm-classification-intro">
           <div>
-            <strong>4</strong>
+            <strong>{researchDivisions.length}</strong>
             <span>RESEARCH DIVISIONS</span>
           </div>
           <div>
-            <strong>10</strong>
+            <strong>{totalDepartments}</strong>
             <span>SCIENTIFIC DEPARTMENTS</span>
           </div>
           <div>
@@ -639,9 +701,9 @@ function LivingMachine() {
             <em>1,000-researcher structure.</em>
           </h2>
           <p>
-            The long-term PhD-level workforce target is distributed across the
-            ten scientific departments below. The figures preserve the original
-            planning allocation.
+            The long-term PhD-level workforce target is distributed across the{" "}
+            {totalDepartments} scientific departments below, including the new
+            Organ Manufacturing department.
           </p>
         </div>
 
@@ -701,8 +763,9 @@ function LivingMachine() {
           <span>INSTITUTION-WIDE LEADERSHIP</span>
           <h3>Central Research & Development</h3>
           <p>
-            Scientific leadership · AI and computational strategy · Research
-            operations · Biosafety governance · Infrastructure and partnerships
+            Scientific leadership · AI as a helper, with people in charge ·
+            Research operations · Biosafety governance · Infrastructure and
+            partnerships
           </p>
         </div>
 
@@ -722,6 +785,15 @@ function LivingMachine() {
             <p>
               Living muscle, biological sensory systems, neural interfaces,
               mechanical integration, and computational control.
+            </p>
+          </article>
+          <article>
+            <span>DIVISION C</span>
+            <h3>Organ Manufacturing</h3>
+            <p>
+              Replacement organs grown from a patient's own cells in controlled
+              incubators, with an android companion for patient support. Organs
+              only, bioreactors only, staged from tissues to solid organs.
             </p>
           </article>
         </div>
