@@ -48,7 +48,12 @@ function Navbar() {
     links.map(({ to, href, label, end }) => (
       <li key={href || to}>
         {href ? (
-          <a href={href} onClick={onClick}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClick}
+          >
             {label}
           </a>
         ) : (
