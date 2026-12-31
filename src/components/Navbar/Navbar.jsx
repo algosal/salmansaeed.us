@@ -13,7 +13,7 @@ const links = [
   { to: "/consciousness", label: "Consciousness" },
   { to: "/GraphNavPanel", label: "Graphs" },
   { to: "/LivingMachine", label: "Living Machine" },
-  {}  { href: "https://imaginationslaw.com", label: "Books" },
+  { href: "https://imaginationslaw.com", label: "Books" },
 ];
 
 function Navbar() {
