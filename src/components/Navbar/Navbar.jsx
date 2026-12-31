@@ -13,6 +13,7 @@ const links = [
   { to: "/consciousness", label: "Consciousness" },
   { to: "/GraphNavPanel", label: "Graphs" },
   { to: "/LivingMachine", label: "Living Machine" },
+  {}  { href: "https://imaginationslaw.com", label: "Books" },
 ];
 
 function Navbar() {
@@ -44,11 +45,17 @@ function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   const renderLinks = (onClick) =>
-    links.map(({ to, label, end }) => (
-      <li key={to}>
-        <NavLink to={to} end={end} onClick={onClick}>
-          {label}
-        </NavLink>
+    links.map(({ to, href, label, end }) => (
+      <li key={href || to}>
+        {href ? (
+          <a href={href} onClick={onClick}>
+            {label}
+          </a>
+        ) : (
+          <NavLink to={to} end={end} onClick={onClick}>
+            {label}
+          </NavLink>
+        )}
       </li>
     ));
 
